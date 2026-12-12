@@ -15,25 +15,28 @@ jobs:
           tar xzf pe073.tar.gz
           mv FNF-PsychEngine-0.7.3/* .
           rm -rf pe073.tar.gz FNF-PsychEngine-0.7.3
-      - name: Setup Haxe
+
+      - name: Setup Haxe via Snap
         run: |
-          wget https://haxe.org/download/file/a9bfbf586f12b4e2a9cbbba2c5c9e814/haxe_4.2.4_linux-x86_64.tar.gz -O haxe.tar.gz
-          tar xzf haxe.tar.gz
-          sudo cp -r haxe-4.2.4-linux-x86_64/* /usr/local/bin/
+          sudo snap install --classic haxe
           haxelib setup ~/haxelib
           haxelib install lime openfl flixel
           haxelib run lime setup flixel
           haxelib run lime setup -alias -y
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+
       - name: Install NDK r19c
         run: |
           sdkmanager "ndk;19.2.5811048"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/19.2.5811048" >> $GITHUB_ENV
+
       - name: Build Android APK
         run: |
           cd $GITHUB_WORKSPACE
           lime build android
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
