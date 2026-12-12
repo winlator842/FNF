@@ -3,6 +3,7 @@ name: Build PE 0.7.3 APK
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -16,9 +17,9 @@ jobs:
           rm -rf pe073.tar.gz FNF-PsychEngine-0.7.3
       - name: Setup Haxe
         run: |
-          wget https://github.com/HaxeFoundation/haxe/releases/download/4.2.4/haxe_4.2.4.deb -O haxe.deb
-          sudo dpkg -i haxe.deb || sudo apt-get install -f -y
-          sudo dpkg -i haxe.deb
+          wget https://haxe.org/download/file/a9bfbf586f12b4e2a9cbbba2c5c9e814/haxe_4.2.4_linux-x86_64.tar.gz -O haxe.tar.gz
+          tar xzf haxe.tar.gz
+          sudo cp -r haxe-4.2.4-linux-x86_64/* /usr/local/bin/
           haxelib setup ~/haxelib
           haxelib install lime openfl flixel
           haxelib run lime setup flixel
